@@ -1,0 +1,445 @@
+/* Root Variables - Adidas Brand Colors */
+:root {
+    --adidas-black: #000000;
+    --adidas-white: #FFFFFF;
+    --adidas-gray: #767676;
+    --adidas-green: #00A85D;
+}
+
+/* Global Resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    background: var(--adidas-white);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--adidas-black);
+}
+
+h1 {
+    color: var(--adidas-black);
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--adidas-gray);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Timer Container */
+.timer-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    border-radius: 15px;
+}
+
+.timer-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--adidas-black);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timer-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--adidas-white);
+    border: 4px solid var(--adidas-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.timer-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--adidas-black);
+    transition: color 0.3s ease;
+}
+
+.timer-value.warning {
+    color: #ff9800;
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+.timer-value.critical {
+    color: #f44336;
+    font-size: 2.2rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Main Content */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Card Container */
+.card-container {
+    perspective: 1000px;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card - 3D Flip Animation */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 350px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease-in-out;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Timeout State - Red Outline */
+.card.timeout .card-front {
+    border: 5px solid #f44336;
+    box-shadow: 0 0 30px rgba(244, 67, 54, 0.5);
+    animation: redGlow 1s ease-in-out infinite;
+}
+
+@keyframes redGlow {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(244, 67, 54, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(244, 67, 54, 0.8);
+    }
+}
+
+/* Card Sides */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Front */
+.card-front {
+    background: var(--adidas-white);
+    border: 3px solid var(--adidas-black);
+}
+
+.emoji-display {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hint {
+    color: var(--adidas-gray);
+    font-size: 1rem;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Card Back */
+.card-back {
+    background: var(--adidas-black);
+    color: var(--adidas-white);
+    transform: rotateY(180deg);
+}
+
+.product-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: var(--adidas-white);
+    padding: 10px;
+}
+
+.product-name {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Adidas Stripes */
+.adidas-stripes {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.stripe {
+    width: 30px;
+    height: 80px;
+    background: var(--adidas-white);
+    transform: skewX(-15deg);
+}
+
+/* Position Indicator */
+.position-indicator {
+    text-align: center;
+    color: var(--adidas-gray);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#currentPosition {
+    color: var(--adidas-black);
+    font-weight: 900;
+}
+
+/* Navigation Buttons */
+.navigation {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: var(--adidas-black);
+    color: var(--adidas-white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--adidas-green);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 168, 93, 0.3);
+}
+
+.nav-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.nav-btn:disabled {
+    background: var(--adidas-gray);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+    text-align: center;
+}
+
+.footer-text {
+    color: var(--adidas-gray);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .timer-container {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .timer-label {
+        font-size: 0.9rem;
+    }
+
+    .timer-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .timer-value {
+        font-size: 1.6rem;
+    }
+
+    .card-container {
+        height: 350px;
+    }
+
+    .card {
+        height: 300px;
+    }
+
+    .emoji-display {
+        font-size: 4rem;
+    }
+
+    .product-image {
+        width: 150px;
+        height: 150px;
+    }
+
+    .product-name {
+        font-size: 1.5rem;
+    }
+
+    .stripe {
+        width: 25px;
+        height: 60px;
+    }
+
+    .nav-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+
+    .timer-container {
+        flex-direction: column;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .timer-label {
+        font-size: 0.8rem;
+    }
+
+    .timer-circle {
+        width: 50px;
+        height: 50px;
+    }
+
+    .timer-value {
+        font-size: 1.4rem;
+    }
+
+    .emoji-display {
+        font-size: 3.5rem;
+    }
+
+    .product-image {
+        width: 120px;
+        height: 120px;
+    }
+
+    .product-name {
+        font-size: 1.2rem;
+    }
+
+    .navigation {
+        gap: 10px;
+    }
+
+    .nav-btn {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Hover Effect for Card */
+.card:hover:not(.flipped) .card-front {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    transform: scale(1.02);
+}
+
+.card:hover.flipped .card-back {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Animation for card appearance */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.5s ease-out;
+}

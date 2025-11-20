@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adidas Emoji Game - Guess the Product!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ADIDAS EMOJI GAME</h1>
+            <p class="subtitle">Guess the Product! 🎯</p>
+        </header>
+
+        <div class="timer-container">
+            <div class="timer-label">Time Remaining:</div>
+            <div class="timer-circle">
+                <span id="timerDisplay" class="timer-value">20</span>
+            </div>
+        </div>
+
+        <main>
+            <div class="card-container">
+                <div class="card" id="card">
+                    <div class="card-front">
+                        <div class="emoji-display" id="emojiDisplay">
+                            🎾 👟
+                        </div>
+                        <p class="hint">Click to reveal!</p>
+                    </div>
+                    <div class="card-back">
+                        <img id="productImage" src="images/1.jpg" alt="Stan Smith" class="product-image">
+                        <div class="product-name" id="productName">
+                            Stan Smith
+                        </div>
+                        <div class="adidas-stripes">
+                            <span class="stripe"></span>
+                            <span class="stripe"></span>
+                            <span class="stripe"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="position-indicator">
+                <p id="positionText">Product <span id="currentPosition">1</span> of <span id="totalProducts">10</span></p>
+            </div>
+
+            <div class="navigation">
+                <button id="prevBtn" class="nav-btn" disabled>← Previous</button>
+                <button id="nextBtn" class="nav-btn">Next →</button>
+            </div>
+        </main>
+
+        <footer>
+            <p class="footer-text">👟 Built with love for Adidas 👟</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
